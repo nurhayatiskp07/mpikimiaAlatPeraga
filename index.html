@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Destilasi Minyak Bumi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Desain scrollbar kustom agar tetap minimalis dan elegan */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Menjaga rasio 16:9 pada layar desktop, namun tetap adaptif */
+        @media (min-width: 1024px) {
+            .aspect-16-9-container {
+                aspect-ratio: 16 / 9;
+                max-height: 90vh;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+    <!-- Container Utama dengan Rasio Elegan 16:9 -->
+    <div class="aspect-16-9-container w-full max-w-7xl bg-slate-800 rounded-2xl shadow-2xl overflow-hidden border border-slate-700 flex flex-col">
+        
+        <!-- Header / Identitas Media -->
+        <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-700 gap-2 shrink-0">
+            <div>
+                <span class="bg-blue-500/20 text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                    Kimia SMA - Fase E
+                </span>
+                <h1 class="text-xl md:text-2xl font-bold text-white tracking-tight mt-1 flex items-center gap-2">
+                    <i data-lucide="droplet" class="text-blue-400 animate-pulse"></i>
+                    Destilasi: Pemisahan Minyak Bumi
+                </h1>
+            </div>
+            <div class="text-left sm:text-right text-xs text-slate-400">
+                <p class="font-medium text-slate-300">Penyusun:</p>
+                <p class="font-semibold text-blue-300 text-sm">Nurhayati, S.Pd., M.Pd.</p>
+                <p class="text-slate-400">SMAN 37 Maluku Tengah</p>
+            </div>
+        </header>
+
+        <!-- Area Konten Utama (Membelah Kiri & Kanan) -->
+        <main class="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
+            
+            <!-- SEPARUH KIRI: Menu Fitur Utama (Scrollable) -->
+            <section class="w-full lg:w-1/2 flex flex-col border-r border-slate-700 bg-slate-800/50 overflow-hidden">
+                <!-- Navigasi Tab Kiri -->
+                <div class="flex border-b border-slate-700 bg-slate-900/40 p-2 gap-2 shrink-0">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-blue-600 text-white shadow-md">
+                        <i data-lucide="target" class="w-4 h-4"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="file-question" class="w-4 h-4"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </div>
+
+                <!-- Konten Tab (Scrollable) -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="tab-tujuan" class="tab-content space-y-6">
+                        <div class="bg-blue-950/40 border border-blue-800/50 rounded-xl p-5 space-y-4">
+                            <div class="flex items-center gap-3 text-blue-400">
+                                <div class="p-2 bg-blue-500/10 rounded-lg">
+                                    <i data-lucide="award" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold">Capaian & Tujuan Pembelajaran</h3>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                Melalui media pembelajaran interaktif ini, diharapkan:
+                            </p>
+                            <div class="bg-slate-900/50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                                <p class="text-slate-200 font-medium italic text-sm md:text-base">
+                                    "Peserta didik mampu mengaplikasikan Metode pemisahan minyak bumi dalam kehidupan sehari-hari maupun industri."
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700 flex gap-3">
+                                <div class="text-blue-400 mt-1"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-200">Prinsip Kerja</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Memahami konsep perbedaan titik didih pada komponen minyak bumi.</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700 flex gap-3">
+                                <div class="text-blue-400 mt-1"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-200">Fraksi Minyak</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Menganalisis berbagai produk fraksi destilasi bertingkat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI -->
+                    <div id="tab-materi" class="tab-content hidden space-y-6">
+                        <div class="prose prose-invert max-w-none space-y-4 text-slate-300 text-sm leading-relaxed">
+                            <div class="flex items-center gap-3 text-emerald-400">
+                                <div class="p-2 bg-emerald-500/10 rounded-lg">
+                                    <i data-lucide="flame" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-white">Metode Pemisahan Minyak Bumi</h3>
+                            </div>
+                            
+                            <p>
+                                Minyak mentah (crude oil) yang baru dipompa dari perut bumi merupakan campuran kompleks yang mengandung ribuan senyawa hidrokarbon. Agar dapat dimanfaatkan sebagai bahan bakar (bensin, solar, avtur) maupun aspal, komponen-komponen tersebut harus dipisahkan terlebih dahulu menggunakan metode <strong>Destilasi Bertingkat (Fraksionasi)</strong>.
+                            </p>
+
+                            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                                <h4 class="font-bold text-emerald-400 text-sm mb-2 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Prinsip Dasar Destilasi Bertingkat
+                                </h4>
+                                <p class="text-xs leading-normal">
+                                    Pemisahan didasarkan pada <strong>perbedaan titik didih</strong> masing-masing komponen zat cair. Minyak mentah dipanaskan pada tanur bersuhu sekitar 370°C, kemudian dialirkan ke dalam menara fraksionasi (kolom destilasi). 
+                                </p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="font-semibold text-slate-200">Urutan Fraksi Hasil Penyulingan (Dari Atas ke Bawah):</h4>
+                                <div class="space-y-2">
+                                    <div class="bg-slate-900/30 p-2.5 rounded border-l-2 border-yellow-400 flex justify-between text-xs">
+                                        <span>1. Gas (LPG)</span>
+                                        <span class="text-yellow-400 font-mono">&lt; 20 °C</span>
+                                    </div>
+                                    <div class="bg-slate-900/30 p-2.5 rounded border-l-2 border-orange-400 flex justify-between text-xs">
+                                        <span>2. Bensin (Gasoline)</span>
+                                        <span class="text-orange-400 font-mono">40 - 180 °C</span>
+                                    </div>
+                                    <div class="bg-slate-900/30 p-2.5 rounded border-l-2 border-red-400 flex justify-between text-xs">
+                                        <span>3. Kerosin (Minyak Tanah) & Avtur</span>
+                                        <span class="text-red-400 font-mono">180 - 250 °C</span>
+                                    </div>
+                                    <div class="bg-slate-900/30 p-2.5 rounded border-l-2 border-pink-400 flex justify-between text-xs">
+                                        <span>4. Solar (Diesel)</span>
+                                        <span class="text-pink-400 font-mono">250 - 350 °C</span>
+                                    </div>
+                                    <div class="bg-slate-900/30 p-2.5 rounded border-l-2 border-purple-500 flex justify-between text-xs">
+                                        <span>5. Residu (Lilin, Aspal)</span>
+                                        <span class="text-purple-400 font-mono">&gt; 350 °C</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI INTERAKTIF -->
+                    <div id="tab-evaluasi" class="tab-content hidden space-y-6">
+                        <!-- Scoreboard & Progress -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700 flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Pertanyaan <strong id="question-index" class="text-blue-400">1</strong> dari <strong class="text-slate-300">10</strong></span>
+                            <span class="bg-slate-800 px-3 py-1 rounded-full text-xs font-semibold">Skor: <span id="current-score" class="text-emerald-400 font-mono">0</span></span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-blue-500 h-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+
+                        <!-- Panel Kuis -->
+                        <div id="quiz-panel" class="space-y-4">
+                            <!-- Pertanyaan -->
+                            <div class="bg-slate-900/30 p-4 rounded-xl border border-slate-700">
+                                <h4 id="question-text" class="font-semibold text-slate-200 text-sm md:text-base leading-relaxed">
+                                    Loading...
+                                </h4>
+                            </div>
+
+                            <!-- Opsi Jawaban -->
+                            <div id="options-container" class="space-y-2.5">
+                                <!-- Generated Dynamic -->
+                            </div>
+
+                            <!-- Penjelasan / Pembahasan (Awalnya Tersembunyi) -->
+                            <div id="explanation-box" class="hidden p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+                                <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                    <span>Pembahasan:</span>
+                                </div>
+                                <p id="explanation-text" class="text-xs text-slate-300 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Navigasi Kuis -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2 text-xs font-semibold bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 disabled:opacity-50" disabled>
+                                    Kembali
+                                </button>
+                                <button onclick="checkOrNext()" id="btn-action" class="px-5 py-2 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors">
+                                    Kirim Jawaban
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel Selesai Kuis -->
+                        <div id="quiz-result-panel" class="hidden text-center py-8 space-y-6">
+                            <div class="inline-flex p-4 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-400">
+                                <i data-lucide="trophy" class="w-12 h-12"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="text-2xl font-bold text-white">Evaluasi Selesai!</h3>
+                                <p class="text-slate-400 text-sm">Selamat telah menyelesaikan 10 soal evaluasi materi Destilasi.</p>
+                            </div>
+                            <div class="bg-slate-900/40 p-4 rounded-xl max-w-xs mx-auto border border-slate-700">
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Skor Akhir</p>
+                                <p class="text-4xl font-extrabold text-blue-400 font-mono mt-1"><span id="final-score">0</span> / 100</p>
+                            </div>
+                            <button onclick="restartQuiz()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg text-sm transition-colors inline-flex items-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Coba Lagi
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Separuh Kiri -->
+                <div class="bg-slate-900/30 p-3 text-center border-t border-slate-700 shrink-0">
+                    <p class="text-[10px] text-slate-500 tracking-wider">
+                        SMA Negeri 37 Maluku Tengah &copy; 2026. All Rights Reserved.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SEPARUH KANAN: Fitur Simulasi 3D / ARI (Full) -->
+            <section class="w-full lg:w-1/2 flex flex-col bg-slate-950 relative overflow-hidden h-[400px] lg:h-auto">
+                <!-- Header Info Simulasi -->
+                <div class="absolute top-4 left-4 z-10 bg-slate-900/90 backdrop-blur-md border border-slate-700 px-3.5 py-2 rounded-xl flex items-center gap-2.5 shadow-lg max-w-[calc(100%-2rem)]">
+                    <span class="flex h-3 w-3 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </span>
+                    <div>
+                        <p class="text-[10px] text-emerald-400 font-extrabold uppercase tracking-widest">Assemblr Edu 3D Viewer</p>
+                        <h4 class="text-xs font-bold text-white">Simulasi Interaktif Minyak Bumi</h4>
+                    </div>
+                </div>
+
+                <!-- Konten Utama: Embed iFrame Assemblr (Full) -->
+                <div class="w-full h-full relative flex-1 bg-slate-950">
+                    <iframe 
+                        src="https://viewer.assemblrworld.com/Embed/-ilfeuYnELAZYmjcUskK" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen
+                        class="absolute inset-0 w-full h-full border-0"
+                        title="Assemblr Edu 3D Interactive Model"
+                    ></iframe>
+                </div>
+
+                <!-- Overlay Instruksi Navigasi 3D -->
+                <div class="absolute bottom-4 right-4 z-10 bg-slate-950/80 backdrop-blur-md border border-slate-800 px-3 py-2 rounded-lg text-[10px] text-slate-400 flex items-center gap-2 shadow-md">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-blue-400"></i>
+                    <span>Tarik 3D model untuk memutar. Cubit atau scroll untuk zoom.</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Logika Interaktivitas (Kuis & Tab) -->
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // Logika Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua tab konten
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Tampilkan tab konten terpilih
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Setel ulang semua tombol tab ke status tidak aktif
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-700/50";
+            });
+
+            // Setel tombol terpilih menjadi aktif
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            let themeClass = "bg-blue-600 text-white shadow-md";
+            if (tabId === 'materi') themeClass = "bg-emerald-600 text-white shadow-md";
+            if (tabId === 'evaluasi') themeClass = "bg-purple-600 text-white shadow-md";
+            activeBtn.className = `tab-btn flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${themeClass}`;
+        }
+
+        // Data 10 Soal Evaluasi Destilasi Minyak Bumi (SMA Fase E)
+        const quizData = [
+            {
+                question: "Pemisahan fraksi-fraksi minyak bumi dilakukan dengan metode destilasi bertingkat. Prinsip dasar pemisahan ini didasarkan pada perbedaan...",
+                options: [
+                    "Titik didih senyawa hidrokabon",
+                    "Titik leleh senyawa hidrokarbon",
+                    "Massa rumus senyawa hidrokarbon",
+                    "Rumus struktur hidrokarbon",
+                    "Kelarutan dalam pelarut polar"
+                ],
+                answer: 0,
+                explanation: "Destilasi bertingkat memisahkan campuran hidrokarbon berdasarkan perbedaan titik didihnya. Senyawa dengan titik didih lebih rendah akan menguap terlebih dahulu dan naik ke atas kolom menara fraksionasi."
+            },
+            {
+                question: "Fraksi minyak bumi yang memiliki titik didih paling rendah dan diperoleh pada bagian paling atas menara fraksionasi adalah...",
+                options: [
+                    "Bensin",
+                    "Kerosin",
+                    "Gas (LPG)",
+                    "Solar",
+                    "Oli"
+                ],
+                answer: 2,
+                explanation: "Fraksi gas (LPG) berupa senyawa hidrokarbon rantai pendek (C1-C4) menguap paling cepat karena memiliki titik didih paling rendah (< 20 °C) dan keluar di puncak menara."
+            },
+            {
+                question: "Minyak bumi mentah (crude oil) dipanaskan terlebih dahulu sebelum dialirkan ke menara fraksionasi pada suhu berkisar...",
+                options: [
+                    "100 °C",
+                    "200 °C",
+                    "370 °C",
+                    "600 °C",
+                    "1000 °C"
+                ],
+                answer: 2,
+                explanation: "Pemanasan minyak mentah dilakukan di dalam dapur pemanas (tanur) hingga suhu sekitar 350-370°C sebelum dimasukkan ke dalam menara destilasi."
+            },
+            {
+                question: "Fraksi minyak bumi yang biasa digunakan sebagai bahan bakar mesin diesel (kendaraan besar) adalah...",
+                options: [
+                    "Avtur",
+                    "Premium",
+                    "Solar",
+                    "Aspal",
+                    "Minyak tanah"
+                ],
+                answer: 2,
+                explanation: "Solar (diesel fuel) memiliki rentang rantai karbon sekitar C15-C18 dengan titik didih sekitar 250 - 350 °C, sangat cocok untuk pembakaran mesin diesel."
+            },
+            {
+                question: "Komponen yang berada pada bagian paling dasar kolom destilasi bertingkat karena tidak menguap pada suhu tinggi disebut...",
+                options: [
+                    "Residu",
+                    "Avtur",
+                    "Kerosin",
+                    "Bensin",
+                    "LPG"
+                ],
+                answer: 0,
+                explanation: "Residu adalah zat sisa berupa cairan kental atau padat hitam (seperti aspal, lilin parafin) yang tidak menguap bahkan di atas suhu 350-370 °C dan mengumpul di dasar kolom."
+            },
+            {
+                question: "Bahan bakar pesawat terbang (Avtur) utamanya diperoleh dari fraksi...",
+                options: [
+                    "Gasolin",
+                    "Kerosin",
+                    "Petroleum eter",
+                    "Minyak pelumas",
+                    "Solar"
+                ],
+                answer: 1,
+                explanation: "Avtur (aviation turbine) merupakan bagian dari pemurnian fraksi kerosin (minyak tanah) yang memiliki rentang titik didih berkisar 180 - 250 °C."
+            },
+            {
+                question: "Mengapa bensin dapat terpisah dari minyak tanah di dalam kolom destilasi?",
+                options: [
+                    "Karena bensin memiliki massa jenis yang jauh lebih besar",
+                    "Karena bensin memiliki titik didih lebih rendah daripada minyak tanah",
+                    "Karena bensin tidak dapat mengembun",
+                    "Karena bensin larut dalam zat residu",
+                    "Karena bensin bereaksi kimia dengan udara hangat"
+                ],
+                answer: 1,
+                explanation: "Bensin memiliki rantai karbon C5-C12 dengan titik didih 40-180 °C, lebih rendah dari minyak tanah (kerosin) C12-C15 dengan titik didih 180-250 °C. Sehingga bensin menguap naik lebih tinggi dari minyak tanah."
+            },
+            {
+                question: "Zat aditif yang ditambahkan pada bensin untuk meningkatkan bilangan oktan tanpa mengandung timbal berbahaya adalah...",
+                options: [
+                    "Tetra Ethyl Lead (TEL)",
+                    "MTBE (Methyl Tertiary Butyl Ether)",
+                    "Ethylene dibromide",
+                    "Klorofluorokarbon (CFC)",
+                    "Karbon monoksida"
+                ],
+                answer: 1,
+                explanation: "MTBE digunakan sebagai pengganti TEL karena ramah lingkungan. TEL mengandung timbal (Pb) yang berbahaya bagi kesehatan organ manusia."
+            },
+            {
+                question: "LPG (Liquefied Petroleum Gas) yang digunakan di dapur rumah tangga utamanya terdiri dari senyawa hidrokarbon jenuh...",
+                options: [
+                    "Metana dan Etana",
+                    "Propana dan Butana",
+                    "Butana dan Pentana",
+                    "Heksana dan Heptana",
+                    "Dekana dan Undekana"
+                ],
+                answer: 1,
+                explanation: "LPG merupakan produk gas hasil atas destilasi minyak bumi yang didominasi oleh gas propana (C3H8) dan butana (C4H10)."
+            },
+            {
+                question: "Metode pemecahan hidrokarbon rantai panjang menjadi hidrokarbon rantai pendek guna meningkatkan produksi fraksi bensin disebut...",
+                options: [
+                    "Reforming",
+                    "Polymerisasi",
+                    "Cracking (Perengkahan)",
+                    "Blending",
+                    "Alkilasi"
+                ],
+                answer: 2,
+                explanation: "Cracking (perengkahan) adalah proses pemutusan rantai karbon senyawa hidrokarbon kompleks berantai panjang menjadi rantai yang lebih pendek dan bernilai guna tinggi seperti bensin."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let selectedOptionIdx = null;
+        let questionAnswered = false;
+        let answersState = Array(quizData.length).fill(null); // Menyimpan indeks jawaban user
+
+        function loadQuestion() {
+            const data = quizData[currentQuestionIdx];
+            
+            // Set Progress & Info
+            document.getElementById("question-index").innerText = currentQuestionIdx + 1;
+            document.getElementById("current-score").innerText = score;
+            const progressPercentage = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById("progress-bar").style.width = `${progressPercentage}%`;
+
+            // Set Teks Soal
+            document.getElementById("question-text").innerText = data.question;
+
+            // Reset Opsi Jawaban
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            // Cek jika pertanyaan ini sudah pernah dijawab sebelumnya
+            const previousAnswer = answersState[currentQuestionIdx];
+            questionAnswered = previousAnswer !== null;
+
+            data.options.forEach((option, idx) => {
+                const letter = String.fromCharCode(65 + idx); // A, B, C, D, E
+                const isSelected = previousAnswer === idx;
+                const isCorrect = idx === data.answer;
+
+                let btnStyles = "border-slate-700 bg-slate-900/30 hover:bg-slate-700/30 text-slate-300";
+                
+                if (questionAnswered) {
+                    if (isCorrect) {
+                        // Jika benar tampilkan hijau
+                        btnStyles = "border-emerald-500 bg-emerald-500/10 text-emerald-300";
+                    } else if (isSelected && !isCorrect) {
+                        // Jika salah dan dipilih tampilkan merah
+                        btnStyles = "border-rose-500 bg-rose-500/10 text-rose-300";
+                    } else {
+                        btnStyles = "border-slate-800 bg-slate-900/10 text-slate-500 cursor-not-allowed";
+                    }
+                } else if (selectedOptionIdx === idx) {
+                    btnStyles = "border-blue-500 bg-blue-500/10 text-blue-300 ring-2 ring-blue-500/20";
+                }
+
+                const button = document.createElement("button");
+                button.className = `w-full text-left p-3.5 rounded-xl border ${btnStyles} transition-all duration-150 flex items-start gap-3.5 text-xs md:text-sm font-medium`;
+                button.disabled = questionAnswered;
+                button.onclick = () => selectOption(idx);
+                
+                button.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center font-bold text-xs ${isSelected ? 'text-blue-400 border-blue-500' : ''}">
+                        ${letter}
+                    </span>
+                    <span class="pt-0.5 leading-tight">${option}</span>
+                `;
+                container.appendChild(button);
+            });
+
+            // Atur Visibilitas Pembahasan & Tombol Navigasi
+            const explanationBox = document.getElementById("explanation-box");
+            if (questionAnswered) {
+                document.getElementById("explanation-text").innerText = data.explanation;
+                explanationBox.classList.remove("hidden");
+                document.getElementById("btn-action").innerText = currentQuestionIdx === quizData.length - 1 ? "Selesai" : "Pertanyaan Berikutnya";
+            } else {
+                explanationBox.classList.add("hidden");
+                document.getElementById("btn-action").innerText = "Kirim Jawaban";
+            }
+
+            // Atur tombol kembali
+            document.getElementById("btn-prev").disabled = currentQuestionIdx === 0;
+            
+            // Re-inisialisasi icon Lucide di dalam tab dinamis
+            lucide.createIcons();
+        }
+
+        function selectOption(idx) {
+            if (questionAnswered) return;
+            selectedOptionIdx = idx;
+            loadQuestion();
+        }
+
+        function checkOrNext() {
+            const data = quizData[currentQuestionIdx];
+
+            if (!questionAnswered) {
+                // KIRIM JAWABAN
+                if (selectedOptionIdx === null) {
+                    // Custom Alert visual minimalis sebagai ganti browser alert()
+                    const toast = document.createElement("div");
+                    toast.className = "fixed bottom-6 left-6 z-50 bg-rose-600 text-white font-semibold text-xs px-4 py-3 rounded-xl shadow-lg border border-rose-500 animate-bounce";
+                    toast.innerText = "Silakan pilih salah satu opsi jawaban terlebih dahulu!";
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 2500);
+                    return;
+                }
+
+                // Simpan jawaban
+                answersState[currentQuestionIdx] = selectedOptionIdx;
+                questionAnswered = true;
+
+                // Tambah skor jika benar
+                if (selectedOptionIdx === data.answer) {
+                    score += 10;
+                }
+
+                loadQuestion();
+            } else {
+                // BERPINDAH KE PERTANYAAN BERIKUTNYA ATAU SELESAI
+                if (currentQuestionIdx < quizData.length - 1) {
+                    currentQuestionIdx++;
+                    selectedOptionIdx = null;
+                    questionAnswered = false;
+                    loadQuestion();
+                } else {
+                    // Tampilkan Hasil Akhir
+                    document.getElementById("quiz-panel").classList.add("hidden");
+                    document.getElementById("quiz-result-panel").classList.remove("hidden");
+                    document.getElementById("final-score").innerText = score;
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                selectedOptionIdx = answersState[currentQuestionIdx];
+                questionAnswered = true;
+                loadQuestion();
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            selectedOptionIdx = null;
+            questionAnswered = false;
+            answersState = Array(quizData.length).fill(null);
+            
+            document.getElementById("quiz-panel").classList.remove("hidden");
+            document.getElementById("quiz-result-panel").classList.add("hidden");
+            loadQuestion();
+        }
+
+        // Jalankan Soal Pertama Kali Saat Aplikasi Siap
+        window.onload = function() {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
